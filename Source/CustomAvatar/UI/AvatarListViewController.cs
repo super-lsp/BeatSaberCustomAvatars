@@ -1,5 +1,5 @@
-//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
-//  Copyright � 2018-2024  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
+﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Copyright © 2018-2024  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
 //  modify it under the terms of the GNU Lesser General Public
@@ -223,7 +223,7 @@ namespace CustomAvatar.UI
         private async Task ReloadAvatars(bool force = false)
         {
             avatars.Clear();
-            avatars.Add(new AvatarListItem("No Avatar", _noAvatarSprite, null, true));
+            avatars.Add(new AvatarListItem("无形象", _noAvatarSprite, null, true));
 
             List<string> fileNames = _avatarManager.GetAvatarFileNames();
             var avatarsToLoad = new List<AvatarListItem>();

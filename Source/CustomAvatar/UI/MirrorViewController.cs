@@ -1,5 +1,5 @@
-//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
-//  Copyright � 2018-2024  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
+﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Copyright © 2018-2024  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
 //  modify it under the terms of the GNU Lesser General Public
@@ -85,8 +85,8 @@ namespace CustomAvatar.UI
 
         protected string calibrationMessage => _trackingRig.activeCalibrationMode switch
         {
-            CalibrationMode.Automatic => "Stand up straight with your whole body and head facing the same direction.\nPress both triggers simultaneously to save.",
-            CalibrationMode.Manual => "Align your body with the avatar and\npress both triggers simultaneously to save.",
+            CalibrationMode.Automatic => "保持身体站直，让整个身体和头朝向同一方向。\n同时按下两个扳机保存。",
+            CalibrationMode.Manual => "让身体与形象对齐，然后\n同时按下两个扳机保存。",
             _ => null,
         };
 
@@ -223,7 +223,7 @@ namespace CustomAvatar.UI
 
         private void OnAvatarLoading(string filePath, string name)
         {
-            _progressTitle.text = $"Loading {name}";
+            _progressTitle.text = $"正在加载 {name}";
             SetLoading(true);
             DestroyMirroredAvatar();
         }

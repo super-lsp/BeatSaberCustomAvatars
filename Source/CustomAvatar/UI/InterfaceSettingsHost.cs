@@ -70,7 +70,7 @@ namespace CustomAvatar.UI
             }
             else
             {
-                return "Off";
+                return "关闭";
             }
         }
 
@@ -78,9 +78,9 @@ namespace CustomAvatar.UI
         {
             return value switch
             {
-                HmdCameraBehaviour.Off => "Off",
-                HmdCameraBehaviour.HmdOnly => "Inside HMD Only",
-                HmdCameraBehaviour.AllCameras => "All HMD Cameras",
+                HmdCameraBehaviour.Off => "关闭",
+                HmdCameraBehaviour.HmdOnly => "仅头显内",
+                HmdCameraBehaviour.AllCameras => "全部头显相机",
                 _ => "?",
             };
         }

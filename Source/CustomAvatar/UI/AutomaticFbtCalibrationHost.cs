@@ -45,7 +45,7 @@ namespace CustomAvatar.UI
 
         protected bool isCalibrateButtonEnabled => _trackingRig.areAnyFullBodyTrackersTracking && _trackingRig.activeCalibrationMode != CalibrationMode.Automatic;
 
-        protected string calibrateButtonHoverHint => _trackingRig.areAnyFullBodyTrackersTracking ? "Start full body calibration" : "No trackers detected";
+        protected string calibrateButtonHoverHint => _trackingRig.areAnyFullBodyTrackersTracking ? "开始全身校准" : "未检测到追踪器";
 
         protected bool isClearButtonEnabled => _calibrationData.automaticCalibration.isCalibrated;
 

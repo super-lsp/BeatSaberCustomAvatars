@@ -1,5 +1,5 @@
-//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
-//  Copyright � 2018-2024  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
+﻿//  Beat Saber Custom Avatars - Custom player models for body presence in Beat Saber.
+//  Copyright © 2018-2024  Nicolas Gnyra and Beat Saber Custom Avatars Contributors
 //
 //  This library is free software: you can redistribute it and/or
 //  modify it under the terms of the GNU Lesser General Public
@@ -19,6 +19,7 @@ using CustomAvatar.Player;
 using CustomAvatar.Rendering;
 using CustomAvatar.Zenject;
 using CustomAvatar.Zenject.Internal;
+using CustomAvatar.Utilities;
 using HarmonyLib;
 using IPA;
 using IPA.Loader;
@@ -58,6 +59,9 @@ namespace CustomAvatar
             zenjector.Install<MainMenuInstaller>(Location.Menu);
             zenjector.Install<HealthWarningInstaller, HealthWarningSceneSetup>();
             zenjector.Install<GameInstaller>(Location.Player);
+
+            // 中文 UI 字体兜底（BSML 1.12.x 会移除游戏自带中日韩 fallback 字体）
+            CjkFontFallback.Init(ipaLogger);
         }
 
         [OnEnable]

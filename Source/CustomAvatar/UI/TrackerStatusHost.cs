@@ -44,7 +44,7 @@ namespace CustomAvatar.UI
         {
             get
             {
-                string message = "No trackers detected. Did you assign roles to your trackers in SteamVR?";
+                string message = "未检测到追踪器。你在 SteamVR 中为追踪器分配角色了吗？";
 
                 if (_isOpenXR)
                 {
@@ -57,7 +57,7 @@ namespace CustomAvatar.UI
 
         protected bool showOpenXRHint => _isOpenXR && !trackersNotSupported && !noTrackersDetected;
 
-        protected string openXRHint { get; } = "If you turned on your tracker(s) after launching the game, you will need to restart the game.";
+        protected string openXRHint { get; } = "如果你在启动游戏后才打开追踪器，需要重启游戏。";
 
         private bool _isOpenXR => UnityEngine.XR.XRSettings.loadedDeviceName.IndexOf("OpenXR", System.StringComparison.OrdinalIgnoreCase) != -1;
 

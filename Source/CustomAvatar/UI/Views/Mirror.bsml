@@ -7,6 +7,6 @@
     <horizontal>
       <text color="#808080" text="~calibrationMessage" font-size="5" italics="true" auto-size="true" align="Center" />
     </horizontal>
-    <button text="Cancel" on-click="OnCancelButtonClicked" />
+    <button text="取消" on-click="OnCancelButtonClicked" />
   </vertical>
 </bg>

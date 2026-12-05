@@ -143,8 +143,8 @@ namespace CustomAvatar.UI
         public string measureButtonIcon => _armSpanMeasurer.isMeasuring ? "#ResetIcon" : "#MeasureIcon";
 
         public string measureButtonHoverHintText => isMeasureButtonEnabled
-            ? "For optimal results, hold your arms out to either side of your body and point the ends of the controllers outwards as far as possible (turn your hands if necessary)."
-            : "Both controllers must be turned on to measure arm span.";
+            ? "为了获得最佳结果，请将双臂向身体两侧伸展，并尽可能把控制器末端向外指（必要时转动手腕）。"
+            : "两个控制器都需开启才能测量臂展。";
 
         public bool isHeightAdjustInteractable => !_armSpanMeasurer.isMeasuring;
 
@@ -233,9 +233,9 @@ namespace CustomAvatar.UI
 
             return avatarResizeMode switch
             {
-                AvatarResizeMode.Height => "Height",
-                AvatarResizeMode.ArmSpan => "Arm Span",
-                AvatarResizeMode.None => "Don't Resize",
+                AvatarResizeMode.Height => "身高",
+                AvatarResizeMode.ArmSpan => "臂展",
+                AvatarResizeMode.None => "不调整",
                 _ => null,
             };
         }
@@ -249,21 +249,21 @@ namespace CustomAvatar.UI
 
             return floorHeightAdjustMode switch
             {
-                FloorHeightAdjustMode.Off => "Off",
-                FloorHeightAdjustMode.PlayersPlaceOnly => "Player's Place Only",
-                FloorHeightAdjustMode.EntireEnvironment => "Entire Environment",
+                FloorHeightAdjustMode.Off => "关闭",
+                FloorHeightAdjustMode.PlayersPlaceOnly => "仅玩家位置",
+                FloorHeightAdjustMode.EntireEnvironment => "整个环境",
                 _ => null,
             };
         }
 
         private string CentimeterFormatter(float value)
         {
-            return $"{value * 100:0.#} cm";
+            return $"{value * 100:0.#} 厘米";
         }
 
         private string HeightFormatter(float value) => CentimeterFormatter(value + BeatSaberUtilities.kHeadPosToPlayerHeightOffset);
 
-        private string ArmSpanFormatter(float value) => _armSpanMeasurer.isMeasuring ? $"Measuring... {CentimeterFormatter(value)}" : CentimeterFormatter(value);
+        private string ArmSpanFormatter(float value) => _armSpanMeasurer.isMeasuring ? $"测量中... {CentimeterFormatter(value)}" : CentimeterFormatter(value);
 
         private void OnMeasureHeightButtonClicked()
         {

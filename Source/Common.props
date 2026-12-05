@@ -1,4 +1,4 @@
-<Project>
+﻿<Project>
   <PropertyGroup>
     <RootNamespace>CustomAvatar</RootNamespace>
     <AssemblyName>CustomAvatar</AssemblyName>
@@ -8,10 +8,10 @@
   
   <PropertyGroup>
     <PackageId>CustomAvatar</PackageId>
-    <Title>Custom Avatars</Title>
+    <Title>自定义形象</Title>
     <Authors>Custom Avatars Contributors</Authors>
     <Copyright>Copyright © 2018-2024 Nicolas Gnyra and Beat Saber Custom Avatars Contributors</Copyright>
-    <Description>Allows the use of custom player models for body presence.</Description>
+    <Description>为玩家提供自定义虚拟形象，实现身体存在感。</Description>
     <GameVersion>1.40.0</GameVersion>
     <Version>5.4.10</Version>
     <RepositoryUrl>https://github.com/nicoco007/BeatSaberCustomAvatars</RepositoryUrl>

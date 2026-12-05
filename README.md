@@ -1,41 +1,39 @@
-# Beat Saber Custom Avatars Plugin
+# Beat Saber Custom Avatars 插件（简体中文汉化版）
 [![GitHub Actions Build Status](https://img.shields.io/github/actions/workflow/status/nicoco007/BeatSaberCustomAvatars/build.yml?branch=main&style=flat-square)](https://github.com/nicoco007/BeatSaberCustomAvatars/actions?query=workflow%3Abuild+branch%3Amain)
 [![Latest Release](https://img.shields.io/github/v/release/nicoco007/BeatSaberCustomAvatars?style=flat-square)](https://github.com/nicoco007/BeatSaberCustomAvatars/releases/latest)
 [![License](https://img.shields.io/github/license/nicoco007/BeatSaberCustomAvatars?style=flat-square)](https://github.com/nicoco007/BeatSaberCustomAvatars/blob/master/LICENSE.txt)
 
-## Getting Started
-The easiest way to get Custom Avatars up and running is to use [ModAssistant](https://github.com/Assistant/ModAssistant). The latest version of Custom Avatars will always be posted in the [releases](https://github.com/nicoco007/BeatSaberCustomAvatars/releases) here, and then become available on ModAssistant a few days later. If you want to install it manually by using the releases available here or are looking for the files to create an avatar yourself, you can follow the instructions below.
+> 本仓库是 Custom Avatars `v5.4.10`（游戏 1.40.x / BSML 1.12.x）的简体中文汉化版，汉化：super-lsp。
+> 插件 `id` 与目录结构保持不变，游戏内菜单名为 **形象**，设置界面标题为「设置」，主界面/设置/校准/追踪器提示全部汉化。
+> 下载与安装见 [Releases](https://github.com/super-lsp/BeatSaberCustomAvatars/releases)，安装说明见 [docs/安装说明.md](docs/安装说明.md)。
 
-### Full-Body Tracking
-Full-body tracking requires [OpenXR Tracker Profiles](https://github.com/nicoco007/BeatSaber-ExtraOpenXRFeatures/tree/main/OpenXRTrackerProfiles) (which can be installed through mod managers or [downloaded and installed manually](https://github.com/nicoco007/BeatSaber-ExtraOpenXRFeatures/releases)) and setting up tracker roles in SteamVR. For instructions on how to do the latter, check out [OpenXR Tracker Profiles' instructions](https://github.com/nicoco007/BeatSaber-ExtraOpenXRFeatures/tree/main/OpenXRTrackerProfiles#assigning-steamvr-tracker-roles).
+## 快速开始
 
-### Creating your own avatar
-To get started, check out [the avatars guide on the BSMG wiki](https://bsmg.wiki/models/avatars-guide.html). If you have questions, join the [the BSMG Discord server](https://discord.gg/beatsabermods) and ask in the [#pc-3d-modeling](https://discord.com/channels/441805394323439646/468249466865057802) channel.
+安装 Custom Avatars 最简单的方式是使用 [ModAssistant](https://github.com/Assistant/ModAssistant)。最新版本会发布在[上游 releases](https://github.com/nicoco007/BeatSaberCustomAvatars/releases)，几天后进入 ModAssistant。如果你想手动安装（本汉化版），按 [docs/安装说明.md](docs/安装说明.md) 操作即可。
 
-## Contributing
-To resolve references and automatically copy the compiled DLL into Beat Saber's installation directory, first create files called `CustomAvatar.csproj.user` and `CustomAvatar-Editor.csproj.user` next to `Source\CustomAvatar\CustomAvatar.csproj` and `Source\CustomAvatar-Editor\CustomAvatar-Editor.csproj` respectively. Then paste in the following contents:
+### 全身追踪
 
-### CustomAvatar.csproj.user
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<Project>
-  <PropertyGroup>
-    <!-- Replace this with the path to your Beat Saber installation -->
-    <BeatSaberDir>C:\Program Files (x86)\Steam\steamapps\common\Beat Saber</BeatSaberDir>
-  </PropertyGroup>
-</Project>
-```
+全身追踪需要 [OpenXR Tracker Profiles](https://github.com/nicoco007/BeatSaber-ExtraOpenXRFeatures/tree/main/OpenXRTrackerProfiles)（可通过模组管理器安装，或[手动下载安装](https://github.com/nicoco007/BeatSaber-ExtraOpenXRFeatures/releases)），并在 SteamVR 中设置追踪器角色。具体步骤见 [OpenXR Tracker Profiles 说明](https://github.com/nicoco007/BeatSaber-ExtraOpenXRFeatures/tree/main/OpenXRTrackerProfiles#assigning-steamvr-tracker-roles)。
 
-### CustomAvatar-Editor.csproj.user
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<Project>
-  <PropertyGroup>
-    <!-- Replace this with the path to your Beat Saber installation -->
-    <BeatSaberDir>C:\Program Files (x86)\Steam\steamapps\common\Beat Saber</BeatSaberDir>
+### 制作自己的模型
 
-    <!-- Replace this with the path to your Custom Avatars Unity Project or leave it empty if you don't have one -->
-    <UnityProjectDir>C:\Users\Me\Documents\AvatarsUnityProject</UnityProjectDir>
-  </PropertyGroup>
-</Project>
-```
+入门请查看 [BSMG Wiki 的模型指南](https://bsmg.wiki/models/avatars-guide.html)。有问题可以加入 [BSMG Discord](https://discord.gg/beatsabermods)，在 [#pc-3d-modeling](https://discord.com/channels/441805394323439646/468249466865057802) 频道提问。
+
+## 构建
+
+本汉化分支的构建环境与上游略有不同（离线 NuGet、BepInEx publicizer、可选依赖桩），具体步骤见 [docs/汉化说明.md](docs/汉化说明.md)。
+
+如果只是编译上游原版：按上游文档创建 `CustomAvatar.csproj.user` / `CustomAvatar-Editor.csproj.user` 并设置 `BeatSaberDir` 即可。
+
+## 汉化内容
+
+- 3 个 BSML 视图（设置、形象列表、镜子界面）全部文案
+- C# 动态文案：菜单「形象」按钮、设置项/悬停提示、调整模式与地面高度选项、校准模式与提示、追踪器状态、加载/加载失败、版本行等
+- manifest 标题/描述汉化
+- 内置 CJK 字体兜底（BSML 1.12.x 会移除游戏自带中日韩 fallback 字体），单独安装也能正常显示中文
+
+查看 [docs/汉化说明.md](docs/汉化说明.md) 与 [docs/交付证明.md](docs/交付证明.md)。
+
+## 参与贡献
+
+上游原版的构建说明（自动复制 DLL 到游戏目录等）见[上游 README](https://github.com/nicoco007/BeatSaberCustomAvatars#contributing)。

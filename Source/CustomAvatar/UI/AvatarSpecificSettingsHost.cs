@@ -79,7 +79,7 @@ namespace CustomAvatar.UI
 
         protected bool isCalibrateButtonEnabled => _avatarManager.currentlySpawnedAvatar != null && _trackingRig.activeCalibrationMode != CalibrationMode.Manual && _trackingRig.areAnyFullBodyTrackersTracking;
 
-        protected string calibrateButtonHoverHint => _avatarManager.currentlySpawnedAvatar != null ? (_trackingRig.areAnyFullBodyTrackersTracking ? "Start full body calibration" : "No trackers detected") : "No avatar selected";
+        protected string calibrateButtonHoverHint => _avatarManager.currentlySpawnedAvatar != null ? (_trackingRig.areAnyFullBodyTrackersTracking ? "开始全身校准" : "未检测到追踪器") : "未选择形象";
 
         protected bool isClearButtonEnabled => _avatarManager.currentlySpawnedAvatar != null && _avatarManager.currentManualCalibration.isCalibrated;
 
@@ -145,9 +145,9 @@ namespace CustomAvatar.UI
         [UsedImplicitly]
         private string CalibrationModeFormatter(object value) => value switch
         {
-            CalibrationMode.None => "None",
-            CalibrationMode.Automatic => "Automatic",
-            CalibrationMode.Manual => "Manual",
+            CalibrationMode.None => "无",
+            CalibrationMode.Automatic => "自动",
+            CalibrationMode.Manual => "手动",
             _ => null,
         };
 

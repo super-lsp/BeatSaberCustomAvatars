@@ -1,96 +1,96 @@
-<bg id="container" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://monkeymanboy.github.io/BSML-Docs/ https://monkeymanboy.github.io/BSML-Docs/BSMLSchema.xsd">
+﻿<bg id="container" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://monkeymanboy.github.io/BSML-Docs/ https://monkeymanboy.github.io/BSML-Docs/BSMLSchema.xsd">
   <bg background="title-gradient" size-delta="90 8" anchor-min="0.5 1" anchor-max="0.5 1" background-color="#FFF3" background-color0="#FFF0" background-color1="#FFFF" pivot="0.5 1">
-    <text text="Settings" anchor-min="0 0" anchor-max="1 1" size-delta="0 0" font-size="6" italics="true" all-uppercase="true" align="Midline" />
+    <text text="设置" anchor-min="0 0" anchor-max="1 1" size-delta="0 0" font-size="6" italics="true" all-uppercase="true" align="Midline" />
   </bg>
   
   <tab-selector tab-tag="avatar-tabs" size-delta="0 7" anchored-position="0 -10" />
 
-  <tab tags="avatar-tabs" tab-name="General" size-delta-y="-16" anchored-position-y="-8">
+  <tab tags="avatar-tabs" tab-name="通用" size-delta-y="-16" anchored-position-y="-8">
     <settings-container size-delta-x="-20" anchored-position-x="4">
       <macro.as-host host="generalSettingsHost">
-        <dropdown-list-setting text="Resize Mode" value="resizeMode" bind-value="true" apply-on-change="true" options="resizeModeOptions" formatter="ResizeModeFormatter" />
-        <dropdown-list-setting text="Floor Height Adjust" hover-hint="Move the floor/environment so the avatar is standing at full height even if it is taller or shorter than the player." value="floorHeightAdjustMode" bind-value="true" apply-on-change="true" options="floorHeightAdjustOptions" formatter="FloorHeightAdjustFormatter" />
+        <dropdown-list-setting text="调整模式" value="resizeMode" bind-value="true" apply-on-change="true" options="resizeModeOptions" formatter="ResizeModeFormatter" />
+        <dropdown-list-setting text="地面高度调整" hover-hint="移动地面/环境，让形象即使比玩家高或矮也能以完整身高站立。" value="floorHeightAdjustMode" bind-value="true" apply-on-change="true" options="floorHeightAdjustOptions" formatter="FloorHeightAdjustFormatter" />
 
         <bg size-delta-y="7">
-          <text size-delta-x="-50" anchored-position-x="-25" anchor-min="0 0.5" anchor-max="1 0.5" text="Height" font-size="4" align="Left" italics="true" />
+          <text size-delta-x="-50" anchored-position-x="-25" anchor-min="0 0.5" anchor-max="1 0.5" text="身高" font-size="4" align="Left" italics="true" />
           <value-picker size-delta="40 0" anchor-min="1 0" anchor-max="1 1" pivot="1 0.5" anchored-position="-7 0" value="height" step="0.01" minimum="0" formatter="HeightFormatter" />
-          <icon-button hover-hint="Measure player height" on-click="OnMeasureHeightButtonClicked" icon="#MeasureIcon" show-underline="false" anchor-min="1 0.5" anchor-max="1 0.5" pivot="1 0.5" anchored-position="0 0" size-delta="6 8" padding="1" horizontal-fit="Unconstrained" vertical-fit="Unconstrained" />
+          <icon-button hover-hint="测量玩家身高" on-click="OnMeasureHeightButtonClicked" icon="#MeasureIcon" show-underline="false" anchor-min="1 0.5" anchor-max="1 0.5" pivot="1 0.5" anchored-position="0 0" size-delta="6 8" padding="1" horizontal-fit="Unconstrained" vertical-fit="Unconstrained" />
         </bg>
 
         <bg size-delta-y="7">
-          <text size-delta-x="-50" anchored-position-x="-25" anchor-min="0 0.5" anchor-max="1 0.5" text="Arm Span" font-size="4" align="Left" italics="true" />
+          <text size-delta-x="-50" anchored-position-x="-25" anchor-min="0 0.5" anchor-max="1 0.5" text="臂展" font-size="4" align="Left" italics="true" />
           <value-picker size-delta="40 0" anchor-min="1 0" anchor-max="1 1" pivot="1 0.5" anchored-position="-7 0" value="armSpan" step="0.01" minimum="0" formatter="ArmSpanFormatter" interactable="~isHeightAdjustInteractable" />
           <icon-button hover-hint="~measureButtonHoverHintText" on-click="OnMeasureArmSpanButtonClicked" icon="~measureButtonIcon" interactable="~isMeasureButtonEnabled" show-underline="false" anchor-min="1 0.5" anchor-max="1 0.5" pivot="1 0.5" anchored-position="0 0" size-delta="6 8" padding="1" horizontal-fit="Unconstrained" vertical-fit="Unconstrained" />
         </bg>
 
-        <text color="#808080" text="Visibility" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
+        <text color="#808080" text="可见性" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
         
-        <toggle-setting text="Show in First Person" value="visibleInFirstPerson" bind-value="true" apply-on-change="true" />
-        <toggle-setting text="Show in Smooth Camera" value="showAvatarInSmoothCamera" bind-value="true" apply-on-change="true" />
-        <toggle-setting text="Show in Mirrors" value="showAvatarInMirrors" bind-value="true" apply-on-change="true" />
-        <toggle-setting text="Show Controllers/Trackers" active="~showRenderModelsOption" hover-hint="Show controllers/trackers while in this menu" value="showRenderModels" bind-value="true" apply-on-change="true" />
+        <toggle-setting text="第一人称下显示" value="visibleInFirstPerson" bind-value="true" apply-on-change="true" />
+        <toggle-setting text="平滑相机下显示" value="showAvatarInSmoothCamera" bind-value="true" apply-on-change="true" />
+        <toggle-setting text="镜子中显示" value="showAvatarInMirrors" bind-value="true" apply-on-change="true" />
+        <toggle-setting text="显示手柄/追踪器" active="~showRenderModelsOption" hover-hint="在此菜单中显示手柄/追踪器" value="showRenderModels" bind-value="true" apply-on-change="true" />
 
-        <text color="#808080" text="Advanced" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
+        <text color="#808080" text="高级" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
 
-        <toggle-setting value="moveFloorWithRoomAdjust" bind-value="true" apply-on-change="true" text="Move Floor with Room Adjust" hover-hint="Move the floor/environment along with the game's built-in vertical room adjust." />
-        <toggle-setting value="enableLocomotion" bind-value="true" apply-on-change="true" text="Enable locomotion" hover-hint="Allow feet and waist to be moved automatically to follow your head/body when not using dedicated trackers. Only affects full body avatars." />
-        <list-setting value="cameraNearClipPlane" bind-value="true" apply-on-change="true" text="Camera Near Clip Plane" hover-hint="Distance from your eyes at which objets start being visible." options="nearClipPlaneValues" formatter="CentimeterFormatter" />
+        <toggle-setting value="moveFloorWithRoomAdjust" bind-value="true" apply-on-change="true" text="随房间调整移动地面" hover-hint="随游戏内置的垂直房间调整一起移动地面/环境。" />
+        <toggle-setting value="enableLocomotion" bind-value="true" apply-on-change="true" text="启用移动跟随" hover-hint="未使用专用追踪器时，允许脚和腰部自动跟随头/身体移动。仅影响全身形象。" />
+        <list-setting value="cameraNearClipPlane" bind-value="true" apply-on-change="true" text="相机近裁剪面" hover-hint="从眼睛开始能看见物体的距离。" options="nearClipPlaneValues" formatter="CentimeterFormatter" />
       </macro.as-host>
 
-      <text color="#808080" text="Automatic Calibration (beta)" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
+      <text color="#808080" text="自动校准（测试版）" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
 
       <macro.as-host host="automaticFbtCalibrationHost">
         <macro.as-host host="trackerStatusHost">
           <horizontal pad-top="2">
-            <text active="~trackersNotSupported" color="#FF8080" text="Tracker support is not available. Please install OpenXRTrackerProfiles." font-size="3" italics="true" align="Center" />
+            <text active="~trackersNotSupported" color="#FF8080" text="追踪器支持不可用，请安装 OpenXRTrackerProfiles。" font-size="3" italics="true" align="Center" />
             <text active="~noTrackersDetected" color="#FFFF80" text="~noTrackersDetectedMessage" font-size="3" italics="true" align="Center" />
             <text active="~showOpenXRHint" color="#00BFFF" text="~openXRHint" font-size="3" italics="true" align="Center" />
           </horizontal>
         </macro.as-host>
 
         <horizontal child-align="MiddleLeft" child-expand-width="true" child-control-width="true" pad-top="1" pad-bottom="1">
-          <button text="Calibrate" hover-hint="~calibrateButtonHoverHint" interactable="~isCalibrateButtonEnabled" on-click="OnCalibrateAutoFullBodyTrackingClicked" />
-          <button text="Reset" interactable="~isClearButtonEnabled" on-click="OnClearAutoFullBodyTrackingCalibrationDataClicked" />
+          <button text="校准" hover-hint="~calibrateButtonHoverHint" interactable="~isCalibrateButtonEnabled" on-click="OnCalibrateAutoFullBodyTrackingClicked" />
+          <button text="重置" interactable="~isClearButtonEnabled" on-click="OnClearAutoFullBodyTrackingCalibrationDataClicked" />
         </horizontal>
       </macro.as-host>
     </settings-container>
   </tab>
 
-  <tab tags="avatar-tabs" tab-name="Current Avatar" size-delta-y="-16" anchored-position-y="-8">
+  <tab tags="avatar-tabs" tab-name="当前形象" size-delta-y="-16" anchored-position-y="-8">
     <macro.as-host host="avatarSpecificSettingsHost">
       <loading-indicator active="~isLoaderActive" />
     
       <settings-container size-delta-x="-20" anchored-position-x="4">
-        <dropdown-list-setting text="Calibration Mode" value="calibrationMode" bind-value="true" apply-on-change="true" interactable="~areCurrentAvatarSettingsLoaded" options="calibrationModeOptions" formatter="CalibrationModeFormatter" />
-        <toggle-setting text="Ignore first person exclusions" value="ignoreExclusions" bind-value="true" apply-on-change="true" interactable="~areCurrentAvatarSettingsLoaded" hover-hint="Show the entire model in first person, even if some parts were configured to be hidden in first person. This may cause issues on certain avatars." />
+        <dropdown-list-setting text="校准模式" value="calibrationMode" bind-value="true" apply-on-change="true" interactable="~areCurrentAvatarSettingsLoaded" options="calibrationModeOptions" formatter="CalibrationModeFormatter" />
+        <toggle-setting text="忽略第一人称排除项" value="ignoreExclusions" bind-value="true" apply-on-change="true" interactable="~areCurrentAvatarSettingsLoaded" hover-hint="在第一人称下显示完整模型，即使部分部件被设置为第一人称隐藏。某些形象可能出现异常。" />
 
         <macro.as-host host="trackerStatusHost">
           <horizontal pad-top="2">
-            <text active="~trackersNotSupported" color="#FF8080" text="Tracker support is not available. Please install OpenXRTrackerProfiles." font-size="3" italics="true" align="Center" />
+            <text active="~trackersNotSupported" color="#FF8080" text="追踪器支持不可用，请安装 OpenXRTrackerProfiles。" font-size="3" italics="true" align="Center" />
             <text active="~noTrackersDetected" color="#FFFF80" text="~noTrackersDetectedMessage" font-size="3" italics="true" align="Center" />
             <text active="~showOpenXRHint" color="#00BFFF" text="~openXRHint" font-size="3" italics="true" align="Center" />
           </horizontal>
         </macro.as-host>
 
         <horizontal child-align="MiddleLeft" child-expand-width="true" child-control-width="true" pad-top="1" pad-bottom="1">
-          <button text="Calibrate" interactable="~isCalibrateButtonEnabled" hover-hint="~calibrateButtonHoverHint" on-click="OnCalibrateFullBodyTrackingClicked" />
-          <button text="Reset" interactable="~isClearButtonEnabled" hover-hint="Clear calibration data" on-click="OnClearFullBodyTrackingCalibrationDataClicked" />
+          <button text="校准" interactable="~isCalibrateButtonEnabled" hover-hint="~calibrateButtonHoverHint" on-click="OnCalibrateFullBodyTrackingClicked" />
+          <button text="重置" interactable="~isClearButtonEnabled" hover-hint="清除校准数据" on-click="OnClearFullBodyTrackingCalibrationDataClicked" />
         </horizontal>
       </settings-container>
     </macro.as-host>
   </tab>
 
-  <tab tags="avatar-tabs" tab-name="Interface" size-delta-y="-16" anchored-position-y="-8">
+  <tab tags="avatar-tabs" tab-name="界面" size-delta-y="-16" anchored-position-y="-8">
     <macro.as-host host="interfaceSettingsHost">
       <settings-container size-delta-x="-20" anchored-position-x="4">
-        <text color="#808080" text="Mirror" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
-        <increment-setting text="Render Scale" value="renderScale" bind-value="true" apply-on-change="true" min="0.5" max="2" increment="0.1" />
-        <list-setting text="Anti Aliasing" value="antiAliasingLevel" bind-value="true" apply-on-change="true" options="antiAliasingLevelOptions" formatter="AntiAliasingLevelFormatter" />
-        <toggle-setting text="Use Fake Mirror (beta)" value="useFakeMirror" bind-value="true" apply-on-change="true" hover-hint="Show a mirrored version of the current avatar rather than rendering a full mirror. Improves performance and allows the avatar to be closer to you, but may not accurately reflect all avatar features." />
-        <toggle-setting text="Show in non-VR cameras" value="renderInExternalCameras" bind-value="true" apply-on-change="true" hover-hint="Disable this setting to improve performance in this menu when multiple cameras are used (e.g. smooth camera or Camera2)." />
+        <text color="#808080" text="镜子" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
+        <increment-setting text="渲染比例" value="renderScale" bind-value="true" apply-on-change="true" min="0.5" max="2" increment="0.1" />
+        <list-setting text="抗锯齿" value="antiAliasingLevel" bind-value="true" apply-on-change="true" options="antiAliasingLevelOptions" formatter="AntiAliasingLevelFormatter" />
+        <toggle-setting text="使用假镜子（测试版）" value="useFakeMirror" bind-value="true" apply-on-change="true" hover-hint="显示当前形象的镜像副本，而不是渲染完整镜子。可提升性能并允许形象更靠近你，但可能无法准确反映形象的全部特征。" />
+        <toggle-setting text="在非 VR 相机中显示" value="renderInExternalCameras" bind-value="true" apply-on-change="true" hover-hint="关闭该选项可在使用多个相机（如平滑相机或 Camera2）时提升此菜单的性能。" />
 
-        <text color="#808080" text="Other" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
-        <dropdown-list-setting text="Flip camera when focus is lost" value="hmdCameraBehaviour" bind-value="true" apply-on-change="true" options="hmdCameraBehaviourOptions" formatter="HmdCameraBehaviourFormatter" hover-hint="Flip the camera to face your avatar when the system (SteamVR, Oculus, etc.) dashboard is opened or when you remove your headset." />
+        <text color="#808080" text="其他" font-size="4" italics="true" align="Capline" anchor-min="0 0.5" anchor-max="1 0.5" size-delta="0 7" />
+        <dropdown-list-setting text="失焦时翻转相机" value="hmdCameraBehaviour" bind-value="true" apply-on-change="true" options="hmdCameraBehaviourOptions" formatter="HmdCameraBehaviourFormatter" hover-hint="当系统（SteamVR、Oculus 等）面板打开或你摘下头显时，将相机转向你的形象。" />
       </settings-container>
     </macro.as-host>
   </tab>
