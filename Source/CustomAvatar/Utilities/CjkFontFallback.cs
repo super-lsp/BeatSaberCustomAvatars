@@ -39,21 +39,26 @@ namespace CustomAvatar.Utilities
         {
             try
             {
-                await FontManager.AsyncLoadSystemFonts();
-            }
-            catch (Exception ex)
-            {
-                logger?.Warn($"CJK font fallback: 系统字体加载失败：{ex.Message}");
-            }
-
-            try
-            {
                 await MainMenuAwaiter.WaitForMainMenuAsync();
             }
             catch (Exception ex)
             {
                 logger?.Warn($"CJK font fallback: 等待主菜单失败：{ex.Message}");
                 return;
+            }
+
+            // 主菜单刚出现时，插件可能还在后台加载上一次使用的自定义形象/资源包；
+            // 此时做系统字体扫描 + 生成 TMP 字体资产会与其并发，导致 Unity 原生崩溃。
+            // 因此等启动阶段的资源加载稳定后再扫描系统字体并挂载 fallback。
+            await Task.Delay(5000);
+
+            try
+            {
+                await FontManager.AsyncLoadSystemFonts();
+            }
+            catch (Exception ex)
+            {
+                logger?.Warn($"CJK font fallback: 系统字体加载失败：{ex.Message}");
             }
 
             for (int attempt = 0; attempt < kMaxAttempts; attempt++)
