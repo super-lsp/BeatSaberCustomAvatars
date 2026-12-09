@@ -1,11 +1,11 @@
-# Beat Saber Custom Avatars 插件（简体中文汉化版）
+﻿# Beat Saber Custom Avatars 插件（简体中文汉化版）
 [![GitHub Actions Build Status](https://img.shields.io/github/actions/workflow/status/nicoco007/BeatSaberCustomAvatars/build.yml?branch=main&style=flat-square)](https://github.com/nicoco007/BeatSaberCustomAvatars/actions?query=workflow%3Abuild+branch%3Amain)
 [![Latest Release](https://img.shields.io/github/v/release/nicoco007/BeatSaberCustomAvatars?style=flat-square)](https://github.com/nicoco007/BeatSaberCustomAvatars/releases/latest)
 [![License](https://img.shields.io/github/license/nicoco007/BeatSaberCustomAvatars?style=flat-square)](https://github.com/nicoco007/BeatSaberCustomAvatars/blob/master/LICENSE.txt)
 
 > 本仓库是 Custom Avatars `v5.4.10`（游戏 1.40.x / BSML 1.12.x）的简体中文汉化版，汉化：super-lsp。
 > 插件 `id` 与目录结构保持不变，游戏内菜单名为 **形象**，设置界面标题为「设置」，主界面/设置/校准/追踪器提示全部汉化。
-> 下载与安装见 [Releases](https://github.com/super-lsp/BeatSaberCustomAvatars/releases)，安装说明见 [docs/安装说明.md](docs/安装说明.md)。
+> 下载与安装见 [Releases](https://github.com/super-lsp/BeatSaberCustomAvatars_CN/releases)，安装说明见 [docs/安装说明.md](docs/安装说明.md)。
 
 ## 快速开始
 
